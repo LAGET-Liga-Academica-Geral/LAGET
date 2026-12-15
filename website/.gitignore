@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+*.log
+
+# Ambiente
+.env
+.env.*
+!.env.example
