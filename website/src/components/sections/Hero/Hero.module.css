@@ -1,0 +1,84 @@
+.hero {
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding-block: clamp(3.5rem, 2rem + 6vw, 6.5rem);
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-on-dark);
+}
+
+.title {
+  margin-top: 1rem;
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.description {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: var(--fs-md);
+  color: var(--color-text-on-dark);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.visual {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.visual img {
+  width: min(100%, 280px);
+  height: auto;
+}
+
+/* Tablet: símbolo menor, ao lado do texto */
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+  }
+  .visual img {
+    width: 180px;
+  }
+}
+
+/* Celular: símbolo acima do título, botões ocupam a largura */
+@media (max-width: 640px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+  .visual {
+    order: -1;
+    justify-content: flex-start;
+  }
+  .visual img {
+    width: 88px;
+  }
+  .actions {
+    flex-direction: column;
+  }
+  .actions > * {
+    width: 100%;
+  }
+}
